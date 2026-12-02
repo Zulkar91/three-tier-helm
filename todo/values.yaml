@@ -1,0 +1,44 @@
+replicaCount:
+  frontend: 2
+  backend: 2
+
+images:
+  frontend:
+    repository: docker.io/zulkar786/3t-frontend
+    tag: v1
+    pullPolicy: IfNotPresent
+  backend:
+    repository: docker.io/zulkar786/3t-backend
+    tag: v2
+    pullPolicy: IfNotPresent
+
+services:
+  frontend:
+    port: 80
+    targetPort: 3000
+  backend:
+    port: 5000
+    targetPort: 5000
+
+backend:
+  existingSecret: mongo-secret
+  mongoUriKey: MONGO_URI
+
+configMap:
+  name: app-config
+  mongoDb: tododb
+  backendUrl: http://backend:5000
+
+namespace: three-tier
+
+networkPolicy:
+  enabled: true
+
+istio:
+  enabled: true
+  gateway:
+    name: todo-gateway
+    namespace: istio-system
+    selector:
+      istio: ingressgateway
+    host: todo.local
