@@ -5,11 +5,11 @@ replicaCount:
 images:
   frontend:
     repository: docker.io/zulkar786/3t-frontend
-    tag: "14"
+    tag: "22"
     pullPolicy: IfNotPresent
   backend:
     repository: docker.io/zulkar786/3t-backend
-    tag: "14"
+    tag: "22"
     pullPolicy: IfNotPresent
 
 services:
